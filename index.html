@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLink - Blood Donation Management Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart-pulse"></i>
+                    <span>BloodLink AI</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="#donors" class="nav-link" data-section="donors">
+                        <i class="fas fa-users"></i> Find Donors
+                    </a>
+
+                    <a href="#request" class="nav-link" data-section="request">
+                        <i class="fas fa-plus-circle"></i> Request Blood
+                    </a>
+
+
+                    <a href="#emergency" class="nav-link" data-section="emergency">
+                        <i class="fas fa-exclamation-triangle"></i> Emergency
+                    </a>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn--primary" onclick="showModal('registerModal')">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="content-section active">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Connecting Lives Through Blood</h1>
+                        <p><strong>BLOOD LINK-AI INTELLIGENT DONOR & RECIEPIENT MATCHING POWERED PLATFORM</strong></p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="2847">0</div>
+                                <div class="stat-label">Active Donors</div>
+                            </div>
+
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="3421">0</div>
+                                <div class="stat-label">Lives Saved</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="15678">0</div>
+                                <div class="stat-label">Units Collected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <!-- Emergency Requests -->
+                <div class="dashboard-grid">
+                    <div class="card emergency-card">
+                        <div class="card__header">
+                            <h3><i class="fas fa-exclamation-circle"></i> Urgent Blood Requests</h3>
+                            <span class="status status--error">3 Critical</span>
+                        </div>
+                        <div class="card__body">
+                            <div id="emergency-requests"></div>
+                        </div>
+                    </div>
+
+                    <!-- AI Predictions -->
+                    <div class="card ai-predictions">
+                        <div class="card__header">
+                            <h3><i class="fas fa-robot"></i> AI Predictions</h3>
+                            <span class="status status--success">Live</span>
+                        </div>
+                        <div class="card__body">
+                            <div class="prediction-item">
+                                <span>Donor Availability Today:</span>
+                                <div class="prediction-bar">
+                                    <div class="prediction-fill" style="width: 85%"></div>
+                                    <span>85%</span>
+                                </div>
+                            </div>
+                            <div class="prediction-item">
+                                <span>Critical Blood Types:</span>
+                                <div class="blood-types">
+                                    <span class="blood-type critical">B-</span>
+                                    <span class="blood-type critical">AB-</span>
+                                    <span class="blood-type warning">O-</span>
+                                </div>
+                            </div>
+                            <div class="prediction-item">
+                                <span>Optimal Donation Time:</span>
+                                <span class="optimal-time">2:00 PM - 4:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- Donors Section -->
+        <section id="donors-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>AI-Powered Donor Matching</h2>
+                    <p>Smart matching system connecting donors with patients based on compatibility, location, and availability</p>
+                </div>
+                
+                <div class="donors-grid">
+                    <div class="card donor-search">
+                        <div class="card__header">
+                            <h3><i class="fas fa-search"></i> Find Donors</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="search-form">
+                                <div class="form-group">
+                                    <label class="form-label">Blood Type Needed</label>
+                                    <select class="form-control" id="blood-type-search">
+                                        <option value="">Select Blood Type</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" class="form-control" id="location-search" placeholder="Enter city or area">
+                                </div>
+                                <button class="btn btn--primary btn--full-width" onclick="searchDonors()">
+                                    <i class="fas fa-robot"></i> AI Match Donors
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card donor-results">
+                        <div class="card__header">
+                            <h3><i class="fas fa-users"></i> Available Donors</h3>
+                            <span id="donor-count" class="status status--info">Loading...</span>
+                        </div>
+                        <div class="card__body">
+                            <div id="donor-list" class="donor-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Request Blood Section -->
+        <section id="request-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Request Blood</h2>
+                    <p>Emergency blood request system with AI-powered donor matching</p>
+                </div>
+                
+                <div class="request-form-container">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3><i class="fas fa-plus-circle"></i> New Blood Request</h3>
+                        </div>
+                        <div class="card__body">
+                            <form id="blood-request-form" class="request-form">
+                                <div class="form-group">
+                                    <label class="form-label">Patient Name</label>
+                                    <input type="text" class="form-control" id="req-patient-name" required placeholder="Enter patient name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Blood Type Required</label>
+                                    <select class="form-control" id="req-blood-type" required>
+                                        <option value="">Select Blood Type</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Units Needed</label>
+                                    <input type="number" class="form-control" id="req-units" min="1" max="10" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Urgency Level</label>
+                                    <select class="form-control" id="req-urgency" required>
+                                        <option value="Critical">Critical (Within 2 hours)</option>
+                                        <option value="High">High (Within 6 hours)</option>
+                                        <option value="Moderate">Moderate (Within 24 hours)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Hospital</label>
+                                    <input type="text" class="form-control" id="req-hospital" required placeholder="Hospital name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Contact Number</label>
+                                    <input type="tel" class="form-control" id="req-contact" required placeholder="+91-XXXXXXXXXX">
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">
+                                    <i class="fas fa-paper-plane"></i> Submit Request
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <!-- Emergency Section -->
+        <section id="emergency-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Emergency Response Center</h2>
+                    <p>Critical blood shortage alerts and rapid donor mobilization</p>
+                </div>
+                
+                <div class="emergency-dashboard">
+                    <div class="card emergency-alerts">
+                        <div class="card__header">
+                            <h3><i class="fas fa-siren"></i> Active Emergencies</h3>
+                            <span class="status status--error">3 Critical</span>
+                        </div>
+                        <div class="card__body">
+                            <div id="emergency-list" class="emergency-list"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card emergency-response">
+                        <div class="card__header">
+                            <h3><i class="fas fa-ambulance"></i> Response Actions</h3>
+                        </div>
+                        <div class="card__body">
+                            <button class="btn btn--primary btn--full-width emergency-btn" onclick="activateEmergencyResponse()">
+                                <i class="fas fa-broadcast-tower"></i> Activate Emergency Broadcast
+                            </button>
+                            <button class="btn btn--secondary btn--full-width emergency-btn" onclick="mobilizeDonors()">
+                                <i class="fas fa-users"></i> Mobilize Nearby Donors
+                            </button>
+                            <button class="btn btn--outline btn--full-width emergency-btn" onclick="contactHospitals()">
+                                <i class="fas fa-hospital"></i> Contact Partner Hospitals
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register with BloodLink</h3>
+                <button class="modal-close" onclick="hideModal('registerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="registration-tabs">
+                    <button class="tab-btn active" onclick="switchTab('donor')">Donor Registration</button>
+                    <button class="tab-btn" onclick="switchTab('patient')">Patient Registration</button>
+                </div>
+                
+                <form id="donor-form" class="registration-form active">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="donor-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Blood Type</label>
+                        <select class="form-control" id="donor-blood-type" required>
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Age</label>
+                        <input type="number" class="form-control" id="donor-age" min="18" max="65" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control" id="donor-location" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="donor-phone" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Register as Donor</button>
+                </form>
+                
+                <form id="patient-form" class="registration-form">
+                    <div class="form-group">
+                        <label class="form-label">Patient Name</label>
+                        <input type="text" class="form-control" id="patient-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Age</label>
+                        <input type="number" class="form-control" id="patient-age" min="1" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Blood Type</label>
+                        <select class="form-control" id="patient-blood-type" required>
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Thalassemia Type</label>
+                        <select class="form-control" id="patient-thalassemia" required>
+                            <option value="">Select Type</option>
+                            <option value="Major">Thalassemia Major</option>
+                            <option value="Intermedia">Thalassemia Intermedia</option>
+                            <option value="Minor">Thalassemia Minor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Transfusion Frequency</label>
+                        <select class="form-control" id="patient-frequency" required>
+                            <option value="">Select Frequency</option>
+                            <option value="Every 14 days">Every 14 days</option>
+                            <option value="Every 21 days">Every 21 days</option>
+                            <option value="Every 28 days">Every 28 days</option>
+                            <option value="Monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Register as Patient</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="ai-chatbot" class="chatbot">
+        <div class="chatbot-toggle" onclick="toggleChatbot()">
+            <i class="fas fa-robot"></i>
+            <span class="chatbot-badge">BloodLink AI</span>
+        </div>
+        <div class="chatbot-window hidden">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fas fa-robot"></i>
+                    <span>BloodLink Assistant</span>
+                </div>
+                <button class="chatbot-close" onclick="toggleChatbot()">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hello! I'm BloodLink Assistant. I can help you with:
+                        <ul>
+                            <li>Finding blood donors</li>
+                            <li>Scheduling appointments</li>
+                            <li>Emergency blood requests</li>
+                            <li>Thalassemia information</li>
+                            <li>Platform navigation</li>
+                        </ul>
+                        How can I assist you today?
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="Type your message..." id="chatbot-input" onkeypress="handleChatInput(event)">
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase App (the core Firebase SDK) is always required and must be listed first -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="firebase-init.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
